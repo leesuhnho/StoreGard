@@ -1,4 +1,82 @@
-<<<<<<< HEAD
+# StoreGard
+
+## 로컬 개발 빠른 실행
+
+### 1. 환경변수 준비
+
+로컬 개발에서는 `.env.example`을 기준으로 개인용 `.env` 파일을 만듭니다.
+`.env`는 Git에 커밋하지 않습니다.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+기본 Docker Compose 실행만 확인할 때는 `.env`가 없어도 기본값으로 실행됩니다.
+API 키, 이메일 설정, 포트 등을 바꾸고 싶을 때 `.env`를 수정합니다.
+
+### 2. Docker Compose 실행
+
+```powershell
+.\scripts\local\dev.ps1 -Action up -Build
+```
+
+실행 후 확인할 주소는 다음과 같습니다.
+
+| 서비스 | 주소 |
+| --- | --- |
+| Next.js | `http://localhost:3000` |
+| FastAPI health check | `http://localhost:8000/health` |
+| FastAPI docs | `http://localhost:8000/docs` |
+
+### 3. 실행 상태 확인
+
+```powershell
+.\scripts\local\dev.ps1 -Action health
+.\scripts\local\dev.ps1 -Action worker
+```
+
+`health`는 FastAPI, PostgreSQL, Redis 연결을 확인합니다.
+`worker`는 Celery worker에 실제 task를 보내 `pong` 응답을 확인합니다.
+
+### 4. 종료
+
+```powershell
+.\scripts\local\dev.ps1 -Action down
+```
+
+### 5. 코드 품질 검사
+
+루트 폴더에서 API/Web 검증과 Docker Compose 설정 검사를 한 번에 실행합니다.
+
+```powershell
+.\scripts\testing\check.ps1
+```
+
+API 포맷까지 자동 정리하려면 다음 명령을 사용합니다.
+
+```powershell
+.\scripts\testing\api.ps1 -Format
+```
+
+서울 지역 외식 프랜차이즈 본사의 매장 Excel 데이터를 공공 위생·인허가 데이터와 비교해 점검 우선순위와 리스크 상태를 자동 산출하는 B2B SaaS입니다.
+
+## 프로젝트 구조
+
+이 저장소는 모노레포 구조를 사용합니다. 애플리케이션 코드는 루트의 `/frontend`, `/backend`가 아니라 아래 경로에 둡니다.
+
+| 영역 | 표준 경로 | 역할 |
+| --- | --- | --- |
+| 프론트엔드 | `apps/web` | Next.js 웹 애플리케이션 |
+| 백엔드 | `apps/api` | FastAPI API 서버와 비즈니스 로직 |
+| 공유 패키지 | `packages` | 공통 타입, 도메인 상수, 디자인 시스템 |
+| 인프라 | `infra` | Docker, Compose, 배포, CI/CD 관련 설정 |
+| 스크립트 | `scripts` | 로컬 실행, DB, 테스트, 배포 자동화 |
+| 문서 | `docs` | 제품, 아키텍처, API, 보안, 운영 문서 |
+| 샘플/fixture 데이터 | `data` | 테스트 데이터, 샘플 Excel, 공공데이터 스냅샷 |
+| 로컬 파일 저장소 | `storage` | 업로드 파일, 리포트, 임시 파일 |
+
+`docs/frontend`와 `docs/backend`는 구현 코드가 아니라 문서 보관 위치입니다. 실제 Next.js와 FastAPI 프로젝트는 각각 `apps/web`, `apps/api`에 생성합니다.
+
 ---
 
 # 서울 외식 프랜차이즈 위생·인허가 리스크 우선순위 SaaS 명세서
@@ -1095,7 +1173,3 @@ MVP 결과물은 웹 대시보드, 위험 매장 순위, 매장 상세, PDF 리�
 기술 스택은 `Next.js + FastAPI + PostgreSQL + Celery/Redis + Gemini API`로 한다. Gemini API는 백엔드에서만 호출하며, `GEMINI_API_KEY`는 서버 환경변수로 관리한다. AI 기능은 위험 사유 요약, 추천 조치 문장, 점주 요청 메시지 초안 생성까지만 제공한다. AI는 법적 판단을 하지 않으며, 모든 결과는 “마지막으로 수집된 공개 데이터 기준의 참고 자료”로 표시한다.
 
 MVP에서는 결제 시스템, 점주 로그인, 전국 지원, 행정처분 완전 자동조회, 법률 자문, 현장 점검 체크리스트 기능은 제외한다.
-=======
-# StoreGard
-서울 지역 외식 프랜차이즈 본사의 매장 Excel 데이터를 공공 위생·인허가 데이터와 비교해 점검 우선순위와 리스크 상태를 자동 산출하는 B2B SaaS입니다.
->>>>>>> 243fa2aeeda2ae1c49fce12f8a99417ec458e395

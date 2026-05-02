@@ -1,0 +1,98 @@
+# Local reference files
+/01_개발할때 참고해야 하는 파일/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+.pnp/
+.pnp.*
+
+# Next.js
+.next/
+**/.next/
+out/
+**/out/
+next-env.d.ts
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Frontend build and package manager caches
+dist/
+build/
+coverage/
+.turbo/
+.parcel-cache/
+.vite/
+.npm/
+.pnpm-store/
+.yarn/
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/sdks/
+!.yarn/versions/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+**/.venv/
+
+# Python caches and build outputs
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Local storage and generated files
+/storage/local/uploads/**
+/storage/local/reports/**
+/storage/local/temporary/**
+/storage/local/public-data-cache/**
+/storage/production/**
+!/storage/**/.gitkeep
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+celerybeat-schedule
+celerybeat.pid
+
+# Docker and local runtime artifacts
+*.pid
+*.seed
+*.sqlite
+*.sqlite3
+docker-compose.override.yml
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo

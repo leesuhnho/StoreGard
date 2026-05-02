@@ -1,0 +1,53 @@
+# Git and local metadata
+.git/
+.gitignore
+
+# Local reference files
+01_개발할때 참고해야 하는 파일/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Node dependencies and build output
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Python environments, caches, and build output
+.venv/
+venv/
+env/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+
+# Local generated storage
+storage/local/uploads/
+storage/local/reports/
+storage/local/temporary/
+storage/local/public-data-cache/
+storage/production/
+
+# Logs and editor files
+*.log
+logs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
